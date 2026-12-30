@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Momentum Raid Lab • The Worldcore</title><meta name="description" content="Independent watch-only Mythic Worldcore mechanics guide."><style>:root{color-scheme:dark;--bg:#090911;--panel:#13121e;--line:#343047;--muted:#a19ab5;--text:#f2eefc;--purple:#ad8aff;--gold:#e8c28c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 15%,#211433 0,#0c0b14 50%,#08080e 100%);color:var(--text);font:15px Inter,system-ui,sans-serif;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 24px;border-bottom:1px solid var(--line);background:#0e0c15}.brand,.topright{display:flex;align-items:center;gap:12px}.brand strong{font:700 26px 'Barlow Condensed',sans-serif;letter-spacing:2px}.brand strong span{color:var(--purple)}.brand small{display:block;font-size:11px;letter-spacing:2px;color:var(--muted)}.crest{color:#b89bff;font-size:35px;width:47px;height:47px;display:grid;place-items:center;border:1px solid #8a68c9;transform:rotate(45deg);border-radius:5px;box-shadow:0 0 22px #7845a955}.pill,.badge{border:1px solid #8463bb;background:#392450;padding:7px 11px;color:#dbc8ff;border-radius:4px;font-size:13px;font-weight:600}button,select{font:600 14px Inter,system-ui;color:var(--text);background:#262134;border:1px solid #514365;border-radius:5px;padding:9px 13px;cursor:pointer}button:hover,button:focus-visible{border-color:#c4a6ff;background:#3a2c50}button.primary{background:#6746a8;border-color:#ac84ff;box-shadow:0 0 15px #9e60ff33}main{display:grid;grid-template-columns:205px minmax(480px,1fr) minmax(285px,320px);gap:18px;margin:0 auto;padding:19px;max-width:1800px}aside,.play{min-width:0}.eyebrow{font-size:11px;letter-spacing:1.9px;font-weight:800;color:var(--purple);margin:0 0 5px}h1,h2,h3{font-family:'Barlow Condensed',Inter,sans-serif;margin:0;letter-spacing:0.4px}h1{font-size:40px;line-height:1;margin-bottom:3px}h2{font-size:24px;margin-bottom:14px}h3{font-size:24px}p{margin:8px 0;line-height:1.55;color:#c0b8d0}.boss{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:12px 10px;margin:0 0 6px;background:#15121e;border-color:#332940;line-height:1.3}.boss .num{font-size:12px;color:#8d7eab}.boss.active{background:linear-gradient(90deg,#3a235b,#1b142a);border-color:#a679ef;box-shadow:inset 3px 0 #bd96ff}.boss strong{font-size:14px;font-weight:600}.note{font-size:13px;color:var(--muted);line-height:1.55;border-top:1px solid #3b304a;padding-top:13px;margin-top:20px}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.heading p{margin:0}.heading #subtitle{color:var(--muted);font-size:13px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;font-size:13px;color:var(--muted)}.toolbar label{display:flex;align-items:center;gap:6px}.toolbar select{padding:6px;max-width:210px}.arena-wrap{position:relative;background:#100c17;border:1px solid #544369;border-radius:8px;overflow:hidden;box-shadow:0 0 45px #05040b}canvas{display:block;width:100%;height:auto;touch-action:none}.arena-hud{position:absolute;left:12px;top:10px;width:112px;background:#0c0b14bc;padding:7px;border:1px solid #59466e;border-radius:5px;font-size:11px}.arena-hud>div:first-child{display:flex;justify-content:space-between;gap:6px}.arena-hud small{font-size:10px;color:#b7aac9}.bar{height:5px;border-radius:3px;background:#342635;overflow:hidden;margin:5px 0}.bar i{height:100%;width:100%;display:block;background:#66c9a1;transition:width .1s}.cast{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:48%;text-align:center;color:#f4d4a0;text-shadow:0 2px 4px #000;font-size:14px}.cast .bar i{background:#ffc273}.arena-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:absolute;bottom:9px;left:0;right:0;padding:0 5px}.arena-controls button{padding:8px 9px;font-size:12px;background:#1d182bcc}.arena-controls button.primary{background:#6746a8}.center-message{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font:700 28px 'Barlow Condensed',sans-serif;text-align:center;text-shadow:0 3px 7px black;pointer-events:none;width:70%;background:#0b0918b5;padding:12px;border:1px solid #614881;border-radius:8px}.center-message small{font:500 13px Inter;color:#cbb9e5}.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--muted);padding:10px;font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.you{background:#d4b8ff}.ally{background:#73cdfc}.enemy{background:#f0bc69}.danger{background:#ed6b6b}.safe{background:#6bdfad}.panel{border:1px solid var(--line);background:linear-gradient(150deg,#1a1527,#100e18);border-radius:7px;padding:14px;margin:0 0 12px}.panel p{font-size:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--line);margin-top:15px;padding-top:12px;gap:5px}.statrow small{font-size:10px;letter-spacing:.6px;color:var(--muted)}.statrow b{display:block;font:700 31px 'Barlow Condensed',sans-serif;color:#dfcaef}.guideitem{margin:12px 0;color:#c0b8d0;font-size:13px;line-height:1.5}.guideitem strong{color:#e9d7ff;display:block}.mobilepad{display:none}dialog{width:min(600px,92vw);background:#21172d;border:1px solid #9975ce;color:var(--text);border-radius:10px;padding:24px}dialog::backdrop{background:#000b}a{color:#c3a5ff}button:disabled{opacity:.45;cursor:default}@media(max-width:1100px){main{grid-template-columns:170px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}.topright .pill{display:none}}@media(max-width:670px){main{display:flex;flex-direction:column;padding:10px;gap:12px}header{padding:10px}.brand strong{font-size:20px}.brand small{font-size:9px}.crest{width:30px;height:30px;font-size:24px}.boss{flex:0 0 155px;margin:0}#bosses{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.note{display:none}aside>h2{margin-bottom:5px}.right{display:block}.heading h1{font-size:33px}.cast{font-size:12px}.arena-controls{position:static;background:#171222;padding:7px}.center-message{font-size:21px}.mobilepad{display:flex;justify-content:center;gap:9px}.mobilepad button{width:55px;touch-action:none}.toolbar{gap:6px}.toolbar select{font-size:12px;max-width:150px}.arena-hud{width:85px}.arena-hud small{font-size:8px}}
+.watch-only{font-size:11px;letter-spacing:1.1px;color:#a7e8c7;padding:6px 8px;border:1px solid #456f60;border-radius:4px;background:#142b27}.timing{font-size:12px!important;color:#f0c98b!important;border-left:2px solid #ad8761;padding:6px 9px;background:#3c292c50}.watchtext{font-size:21px!important;color:#a5dbbc!important}.arena-hud{width:142px}.arena-hud small{display:block;margin-top:6px}.arena-controls button.primary{min-width:102px}.guideitem.active{border-left:2px solid #bc95ff;padding-left:8px;background:#2e1e4355}.guideitem{cursor:pointer}.guideitem:hover{color:#f2e8ff}.guideitem:focus-visible{outline:2px solid #ae85ef}.arena-wrap canvas{touch-action:auto} .panel .guideitem{font-size:12px;margin:10px 0} .center-message{top:48%}@media(max-width:670px){.arena-hud{width:110px}.arena-controls button{font-size:12px}.watch-only{font-size:9px}} 
+
+/* Keep the active explanation prominent without a history panel. */
+.right{display:flex;flex-direction:column;gap:12px}.right .panel{margin:0}.mechanic-panel{display:flex;flex-direction:column;flex:1;padding:20px;min-height:230px}.mechanic-panel .eyebrow{font-size:13px;margin-bottom:12px}.mechanic-panel h3{font-size:30px;line-height:1.1}.mechanic-panel #instruction{font-size:16px;line-height:1.65;margin:14px 0 12px}.mechanic-panel .timing{font-size:14px!important;line-height:1.55;padding:10px 12px;margin-bottom:18px}.mechanic-panel .statrow{margin-top:auto}.mechanic-panel .statrow small{font-size:12px}@media(max-width:1100px){.right{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}}@media(max-width:670px){.right{display:flex}.mechanic-panel{min-height:0;padding:16px}}</style></head>
+<body><header><div class="brand"><div class="crest">✦</div><div><strong>MOMENTUM <span>RAID LAB</span></strong><small>MIDNIGHT / SEASON 3</small></div></div><div class="topright"><span class="pill">PTR · Watch guide</span><button id="help">About & sources</button></div></header>
+<main><aside><p class="eyebrow">THE WORLDCORE</p><h2>Encounter select</h2><div id="bosses"></div><div class="note">Watch-only mechanics guide for all seven bosses. Original arena art and illustrative sequencing; not connected to the WoW client.</div></aside>
+<section class="play"><div class="heading"><div><p class="eyebrow" id="index">ENCOUNTER 01</p><h1 id="name">Azhemoth</h1><p id="subtitle"></p></div><span class="badge">MYTHIC</span></div><div class="toolbar"><label>Mechanics <select id="drill"></select></label><label>Playback <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><span class="watch-only">WATCH ONLY</span></div>
+<div class="arena-wrap"><canvas id="arena" width="1000" height="680" aria-label="Animated demonstration of encounter mechanics"></canvas>
+<div class="arena-hud"><div><strong id="state">READY</strong><span id="time">00:00</span></div><small id="chapter">MECHANIC 1</small></div><div class="cast"><strong id="warning">Select an encounter and play</strong><div class="bar"><i id="progress"></i></div></div><div id="message" class="center-message">Watch the mechanics unfold.<br><small>Choose a boss, then press Play.</small></div>
+<div class="arena-controls"><button id="prev">Previous</button><button id="pull" class="primary">Play</button><button id="pause">Pause</button><button id="next">Next mechanic</button></div></div>
+<div class="legend"><span><i class="you"></i>Focus player</span><span><i class="ally"></i>Raid / tanks</span><span><i class="enemy"></i>Enemy</span><span><i class="danger"></i>Danger</span><span><i class="safe"></i>Objective</span></div>
+
+</section><aside class="right"><div class="panel mechanic-panel"><p class="eyebrow">MECHANIC EXPLAINED</p><h3 id="objective">Ready to watch</h3><p id="instruction">Choose a boss and press Play.</p><p class="timing" id="timing"></p><div class="statrow"><div><small>SHOWN</small><b id="shown">0</b></div><div><small>SCENES</small><b id="total">0</b></div><div><small>MODE</small><b class="watchtext">VIEW</b></div></div></div><div class="panel"><p class="eyebrow">ENCOUNTER NOTES</p><div id="guide"></div></div></aside></main>
+<dialog id="modal"><h2>Raid Lab guide</h2><p>This is a watch-only guide. Select a boss, press Play to cycle through its mechanics, or choose an individual demonstration. Pause, change playback speed or navigate to the next or previous mechanic.</p><p>This is an original, unofficial prototype. Mechanics and explicitly identified distances or durations are drawn from the public PTR encounter journal and testing feedback. Sequence, staging and arena appearances are illustrative. Mythic kill reports were private at the time of research, so do not use this for exact cast schedules or cooldown assignments. No WoW client connection, login, modification, or in-game automation.</p><p><a href="https://eu.forums.blizzard.com/en/wow/t/midnight-eclipse-raid-testing-schedule/647317" target="_blank">Blizzard PTR raid test schedule</a><br><a href="https://www.wowhead.com/ptr/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106" target="_blank">Public PTR encounter journal</a><br><a href="https://us.forums.blizzard.com/en/wow/t/feedback-azhemoth-mythic/2446004" target="_blank">Azhemoth Mythic PTR feedback</a><br><a href="https://www.warcraftlogs.com/zone/rankings/60?metric=speed" target="_blank">Warcraft Logs PTR rankings</a></p><button id="close">Back to the guide</button></dialog>
+<script>const $=id=>document.getElementById(id), canvas=$('arena'), ctx=canvas.getContext('2d');
+const W=1000,H=680,CX=500,CY=330,SX=7,SY=5.15;
+const scene=(name,type,role,why,timing,seconds=12)=>({name,type,role,why,timing,seconds});
+const bosses=[
+{name:'Azhemoth',map:'Azerite crystal cavern',color:'#edbd73',ground:'#282333',shape:'cavern',summary:'Crystal trajectories, geode interrupts and coordinated adds.',scenes:[
+scene('Crystalline Sling','sling','Targeted players','Aim each crystal toward an open wall lane; keep its route clear of other crystals and raid members. The wall hit hurts less at a distance.','Wall impact, proximity damage and crystal collision are documented. Target count and placement are schematic.',14),
+scene('Explosive Geodes','geodes','Assigned interrupters','Interrupt Explode to break the protective shell; split fragments need their own interrupts. Coordinate kick coverage rather than leaving adds scattered.','Mythic only; splintering shield reduces damage taken by 99%. Cast cadence and fragment count are schematic.',16),
+scene('Rupturing Spikes','spread','Marked players','Take your marked circle away from the raid; drop the fissure at a planned edge location and leave it.','Documented: 6-second delay, 8-yard burst; fractured ground slows players by 50%.',12),
+scene('Earthfracture Stomp','stomp','Raid / tanks','Prepare raid healing for the stomp and move the boss off the remaining fissure as appropriate.','Documented: raid damage over 30 seconds, ground effect at boss.',12),
+scene('Crystalline Rebound','rebound','Raid','Crystals return toward Azhemoth. Avoid their travel paths; prepare for raid-wide damage after shattering.','Return directions illustrated; exact recurrence not verified.',12),
+scene('Bonecrumble Slam','swap','Tanks','Swap after the tank hit; do not have the vulnerable tank take the next slam.','Documented: +500% damage from subsequent slams for 50 seconds.',12),
+scene('Skybound Radiance','adds','Tanks / raid','Keep Unbound Azerite separated; bring both close to 1% together, evade Azerite rain and manage fixating shardlings.','Documented: resonance within 40 yards; adds gain an echo at 1%. Positions and wave count schematic.',16),
+scene('Shattering Descent','descent','Raid','Avoid the landing blast; use the resulting Crumbled Azerite damage and healing amplifier while managing its damage.','Documented: Crumbled Azerite doubles damage/healing; periodic fire damage.',12)]},
+{name:"Keth’rezar, Oblivion’s Grasp",map:'Void boundary prison',color:'#b58dfd',ground:'#24163b',shape:'prison',summary:'Intercept orbs, assign alternating cage soaks and handle echoes.',scenes:[
+scene('Writhing Madness','orb','Assigned interceptors','Intercept the orb before it reaches the boss. After the debuff expires, place the resulting pool away from the group and avoid roaming horrors.','Documented: 5-second debuff; pools persist on Heroic/Mythic.',14),
+scene('Abyssal Domain & Crush','domain','Assigned raid halves / tanks','Split into assigned groups to share the initial hit. Inside the cage, cover the struck side; on Mythic another slam follows from the opposite side.','Documented: 10-yard initial sharing radius; the second opposite-side slam is Mythic.',15),
+scene('Phantasmal Wrath','temper','Entire raid','Ensure the raid has been through its assigned domain before the 100-energy scream. Void-Tempered players resist Wrath.','Documented: Void-Tempered lasts 90 seconds; the same players take increased domain impact damage.',14),
+scene('Phantasmal Oblivion','echo','Targeted players','Direct the echo’s beam so players stay clear while other phantasms are struck.','Beam can hit players and phantasms; exact number and positions schematic.',12)]},
+{name:'Forgewatcher Eccutus',map:'Titan creation forge',color:'#80cdff',ground:'#142c41',shape:'forge',summary:'Disarm matrices with forged weapons, intercept shrapnel and protect the forge.',scenes:[
+scene('Alignment Blade / Titanic Matrices','matrix','Marked players / healers','Align the marked attack line with a matrix. Dispelling the signature leaves a decoy; use the line to disarm the matrix rather than cleaving the raid.','Documented: 5-yard creation radius; weapon attacks disarm matrices. Exact angles schematic.',14),
+scene('Stellar Shrapnel','shrapnel','Assigned players','Avoid outward shrapnel, then occupy the matrix core when the shards converge or the matrix reforms.','Mythic core-occupancy behavior confirmed in journal; exact flight duration not verified.',14),
+scene('Constellating Arrow','arrow','Marked players','Line up targeted players so the ricocheting arrow crosses matrices; clear the attack lanes.','Ricochets through player locations; route is illustrative.',14),
+scene('Cynosure Staff','staff','Assigned players','Position the magical surge to destroy a matrix and leave the affected area when appropriate. Account for unavoidable raid damage.','Documented: additional damage over 10 seconds in the surge area.',12),
+scene('Protocol: Forge Order','forge','Assigned interceptors / DPS','Stop energy beams from reaching the forge and exploit the boss’s vulnerable crafting window.','Documented: occurs at 100 energy; interception and layout schematic.',14),
+scene('Lens Flare','lens','Raid','Avoid the purge field and ensure dangerous matrices are disarmed before it reaches them.','Documented: nearby allies within 8 yards also take damage when a player crosses the field.',14)]},
+{name:'Vixilath',map:'Titanstrike artillery platform',color:'#c48df4',ground:'#202438',shape:'artillery',summary:'Cannon logistics, formation avoidance, shared impacts and the Omega Beam.',scenes:[
+scene('Unstable Energy','spread','Marked players','Place the resulting void eruption away from the intended ammunition route; the resulting formation is dangerous for carriers.','Documented: Void Eruption hits within 5 yards and creates an Umbral Formation.',12),
+scene('Cosmic Collision','soak','Raid / marked player','Stack with the targeted player to divide the hit; more players struck reduce the resulting patch size.','Documented: 8-second delay, 10-yard soak radius.',14),
+scene('Titanstrike Cannon','carry','Assigned carriers','When the cannon is primed, collect the required munition and use a clear route, avoiding formations and Void attacks. Loading seals the heat vent.','Three munition types: Titanshell (damage), Aegisguard (protection), Realmbreaker (formation clearing). Positions schematic.',16),
+scene('Aegisguard Canister','dome','Raid','Use the protective dome when called for; do not accidentally shield hostile creatures inside it on Mythic.','Documented: 60% damage reduction, also protects creatures on Heroic/Mythic.',12),
+scene('Omega Beam','beam','Entire raid','Move out of the boss’s frontal beam. The raid still takes damage, so coordinate healing.','Documented: triggers at 100 energy, channels for 10 seconds.',16),
+scene('Voidclaw Slam','swap','Tanks','Swap tanks between slams and place the subsequent formation away from ammunition paths.','Documented: +300% damage taken from another slam for 22 seconds; formation after 6 seconds.',12)]},
+{name:'Gemellus Prime',map:'Astral constellation expanse',color:'#a9d1ff',ground:'#101a39',shape:'stars',summary:'Create the assigned constellation, interrupt splits and manage evolving patterns.',scenes:[
+scene('Proliferate: Two From One','twostars','Entire raid','Arrange two large groups to create two large stars. Defeat the constellation adds to remove its shield and trigger the appropriate Shatter effect.','Documented: 8-second Proliferate; example grouping only.',14),
+scene('Proliferate: Leader of the Swarm','swarmstars','Entire raid','Create one large star with a raid cluster and several small stars with isolated players.','Documented constellation type; precise group sizes and strategy need PTR footage.',14),
+scene('Proliferate: Cosmic Invaders','smallstars','Entire raid','Spread to create small stars. Match the required group pattern according to Mythic debuffs.','Documented constellation type; distance schematic.',14),
+scene('Hunger: Mote / Hunger: Star','hunger','Marked players','Hunger: Star requires a large-group star, while Hunger: Mote requires a small star. The wrong group can be lethal.','Documented: 8-second marks on Mythic.',14),
+scene('Silent Oblivion','split','Assigned interrupters','Interrupt the Mercurial Gemellus cast to split it into two adds. Avoid a completed silence.','Documented: interrupt splits caster health; completed cast silences for 12 seconds.',12),
+scene('Cosmic Rip & Gravity Pulse','gravity','Raid','Avoid the teleport impact and remaining null zones, then keep enough space to handle the pushback.','Documented: Cosmic Rip hits within 7 yards; Gravity Pulse pushes players.',14),
+scene('Astral Cinders','spread','Healers / marked players','After Cosmic Invaders is shattered, dispelling Astral Cinders causes a healing absorb on the dispeller; plan your dispel order and spread for Psychic Sear.','Documented: Psychic Sear hits within 6 yards; dispel penalty depends on constellation.',12)]},
+{name:'The Oracle',map:'Void rift sanctum',color:'#c194ff',ground:'#321842',shape:'rift',summary:'Control rifts, targeted interrupts, fixates and future manifestations.',scenes:[
+scene('Riftshred','rift','Assigned soakers','Stand inside the growing rift to reduce its size; rotate soakers as needed. Unoccupied rifts grow into black holes.','Documented size behavior and damage to soakers; growth speed schematic.',14),
+scene('Devour Soul','interrupt','Targeted player','Interrupt the Devouring Phantasm that is channeling on you; it can only be interrupted by its target. Prepare for the resulting raid burst.','Target-exclusive interrupt documented; channel timing schematic.',12),
+scene('Ravenous Shade','kite','Fixated player / raid','Kite the shade away from any active rift while the raid deals with it. A shade touching a rift becomes much more dangerous.','Mythic: +300% damage, +500% speed and crowd-control immunity if rift-charged.',14),
+scene('Dark Discharge','swap','Tanks','Keep the affected tank away from nearby allies, then swap as the vulnerability stacks.','Documented: 12-yard pulsing area for 5 seconds.',12),
+scene('Calamity Foretold: Turalyon','hammer','Marked players','Drop Light’s Hammer away from Turalyon and his allies so they cannot be healed by its light.','Documented: 6-second marks; area heals hostile allies over time.',12),
+scene('Mindshatter Assault','soak','Raid / marked player','Gather inside the shared impact to avoid Shattered Mind. Move from the silencing mist after resolution.','Documented: 6-second delay, 8-yard sharing radius; players outside are disoriented.',14)]},
+{name:'Echo of Archaedas',map:'Worldcore mainframe',color:'#e5c47f',ground:'#262638',shape:'mainframe',summary:'Untangle links, manage the Eclipse, transport components, then handle corruption.',scenes:[
+scene('The Dark Eclipse','eclipse','Raid / tanks','Observe the encroaching darkness; linked players who earn Unauthorized Access can withstand it better. Avoid unnecessary boundary crossings.','Documented: crossing the edge deals raid damage on Heroic/Mythic; Eclipse movement schematic.',15),
+scene('Lockdown Network','network','Linked players','Reposition until no tethers cross. The resolved network grants Unauthorized Access; this protects against the Dark Eclipse.','Documented: 6-second Lockdown marks, 8-yard impact; network ends when all crossings resolve.',15),
+scene('Containment Apparatus','tether','Assigned interrupters','Interrupt an apparatus to redirect its tether to the interrupter. Move so the destructive channels avoid allies.','Documented: redirect grants apparatus 5 seconds of interrupt immunity.',12),
+scene('Worldcore Warder','warder','Tanks / raid','Keep the Warder away from the boss’s projected plating. Balance time in and out of Eclipse: resonance rises outside, drains inside; avoid both extremes.','Documented: 100 resonance empowers; zero causes Corruption Overload.',15),
+scene('Runaway Meltdown','component','Raid / carriers','Defeat Corrupted Custodians and carry their dropped Mainframe Components back. Stop the increasing Overwrite pressure.','Documented: returning enough components ends meltdown; counts and timings schematic.',15),
+scene('Eclipsed Verdict / Corrupted Mass','mass','Tanks / assigned soakers / healers','Swap tanks after the Verdict. Controlled soaking brings each falling mass down; heal its corruption absorb before repeated impacts.','Documented: next Verdict damage increased by 200% for 40 seconds; Corruption increases damage taken from Mass.',14),
+scene('Darkened Cosmos','networkstars','Marked players','Drop the stars with space between the resulting beam paths and the raid; avoid the linked constellation.','Documented: 6-second mark, 6-yard landing impact; linked beams slow players.',14)]}
+];
+// The source journal establishes rules and listed durations, not the scheduler.
+// These scenes are independently staged explanatory diagrams.
+let clockNow=0;
+let bi=0,si=0,t=0,elapsed=0,playing=false,paused=false,all=true,shown=0,ended=false,last=0;
+const V=(x,y)=>({x,y}), lerp=(a,b,t)=>V(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t), clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), ease=(x)=>{x=clamp(x,0,1);return x*x*(3-2*x)}, P=o=>[CX+o.x*SX,CY+o.y*SY], radial=(r,a)=>V(r*Math.cos(a),r*Math.sin(a)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const B=V(0,-6),green='#7ceac2',red='#ff818c',blue='#80cafc',purple='#d5abff';
+function path(pts,fill,stroke,width=1){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function circle(o,r,fill,stroke,width=2){let [x,y]=P(o);ctx.beginPath();ctx.ellipse(x,y,r*SX,r*SY,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function line(a,b,col,width=2,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(...P(a));ctx.lineTo(...P(b));ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke();ctx.setLineDash([])}
+function label(o,text,col='#efe3ff',off=-20,size=12){let[x,y]=P(o);ctx.font='700 '+size+'px Inter, Arial';ctx.textAlign='center';ctx.fillStyle='#080711cc';ctx.fillRect(x-ctx.measureText(text).width/2-4,y+off-size-2,ctx.measureText(text).width+8,size+5);ctx.fillStyle=col;ctx.fillText(text,x,y+off)}
+function crystal(o,col,h=35){let[x,y]=P(o);circle(o,2.5,'#0008');path([[x,y-h],[x-13,y-10],[x,y+3],[x+13,y-10]],col+'8c',col);path([[x,y-h],[x,y+3],[x+13,y-10]],'#fff5',col)}
+function orb(o,r,col){circle(o,r,col+'2f',col,2);let [x,y]=P(o),g=ctx.createRadialGradient(x-r*2,y-7,0,x,y,r*SX*.75);g.addColorStop(0,'#fff');g.addColorStop(.3,col);g.addColorStop(1,'#21102f');ctx.beginPath();ctx.arc(x,y-4,r*SX*.74,0,Math.PI*2);ctx.fillStyle=g;ctx.fill()}
+function token(o,col=blue,tag='',size=1){let[x,y]=P(o);ctx.beginPath();ctx.ellipse(x,y+5,7*size,4*size,0,0,Math.PI*2);ctx.fillStyle='#0008';ctx.fill();ctx.beginPath();ctx.arc(x,y-3,6*size,0,7);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff9';ctx.lineWidth=1;ctx.stroke();if(tag)label(o,tag,col,-15,11)}
+function cluster(center,n,r=5){return Array.from({length:n},(_,i)=>V(center.x+r*Math.cos(i*2.4),center.y+r*Math.sin(i*2.4)))}
+function baseRaid(){return Array.from({length:19},(_,i)=>i<2?V(-5+i*10,-16):i<6?radial(13,(i-2)*Math.PI/2+.4):radial(24,(i-6)*2*Math.PI/13+.15))}
+function rectangle(a,b,fill,stroke){path([P(a),P(V(b.x,a.y)),P(b),P(V(a.x,b.y))],fill,stroke,2)}
+function zoneLine(a,b,wide,color){let dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,q=V(-dy/l*wide,dx/l*wide);path([P(V(a.x+q.x,a.y+q.y)),P(V(b.x+q.x,b.y+q.y)),P(V(b.x-q.x,b.y-q.y)),P(V(a.x-q.x,a.y-q.y))],color+'35',color+'aa');line(a,b,color,2,[6,5])}
+function arena(d){let g=ctx.createRadialGradient(CX,CY,50,CX,CY,590);g.addColorStop(0,d.ground);g.addColorStop(1,'#070611');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(let i=0;i<82;i++){ctx.fillStyle=d.color+(i%7===0?'55':'19');ctx.fillRect((i*153.73)%W,(i*97.31)%H,i%7===0?2:1,i%7===0?2:1)}
+let shape=d.shape,pts=[],N=shape==='forge'?8:shape==='artillery'?6:shape==='prison'?8:shape==='rift'?22:shape==='cavern'?16:36;let r=shape==='artillery'?45:47;
+for(let i=0;i<N;i++){let a=i*2*Math.PI/N+ (shape==='forge'?Math.PI/8:0),rr=r*(shape==='cavern'?(1+.035*Math.sin(i*2.9)):shape==='rift'?(1+.045*Math.sin(i*1.7)):1);pts.push(P(V(rr*Math.cos(a),rr*Math.sin(a)*(shape==='artillery'?.8:1))))}path(pts.map(([x,y])=>[x,y+16]),'#05030b',d.color+'56',3);path(pts,d.ground,d.color+'a5',3);ctx.save();ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();
+if(['forge','mainframe','artillery'].includes(shape)){for(let x=-60;x<60;x+=9)line(V(x,-60),V(x,60),d.color+'26',1);for(let y=-50;y<50;y+=9)line(V(-60,y),V(60,y),d.color+'26',1)}
+if(shape==='cavern'){for(let i=0;i<8;i++){let a=i*Math.PI/4;line(radial(12,a),radial(47,a+0.15),d.color+'33',2);crystal(radial(42,a),d.color,40)}}
+if(shape==='prison'){for(let i=0;i<8;i++){let a=i*Math.PI/4;line(radial(36,a),radial(48,a),d.color,3);orb(radial(41,a),2,d.color)}} 
+if(shape==='forge'){rectangle(V(-11,-43),V(11,-29),'#214f5d',d.color);label(V(0,-32),'FORGE',d.color,-3)}
+if(shape==='artillery'){rectangle(V(-44,-24),V(-29,24),'#284052',d.color);rectangle(V(29,-24),V(44,24),'#284052',d.color);for(let a of [-1,1]){crystal(V(a*35,-18),d.color,30);crystal(V(a*35,18),d.color,30)}}
+if(shape==='stars'){for(let i=0;i<12;i++){let a=radial(36,i*Math.PI/6);orb(a,1.15,d.color);line(a,radial(36,(i+1)*Math.PI/6),d.color+'48',1)}}
+if(shape==='rift'){for(let i=0;i<7;i++){let a=radial(39,i*2*Math.PI/7);circle(a,4,'#0008',d.color+'55');circle(a,2,'#a276ef44')}}
+if(shape==='mainframe'){for(let i=0;i<8;i++){let a=i*Math.PI/4;line(radial(10,a),radial(44,a),d.color+'66',3)}rectangle(V(-9,-36),V(9,-25),'#585040',d.color);label(V(0,-31),'MAINFRAME',d.color,-4)}
+for(let r of [14,28,40])circle(V(0,0),r,null,d.color+'30',1);ctx.restore();
+ctx.font='600 13px Inter';ctx.fillStyle=d.color+'b5';ctx.textAlign='center';ctx.fillText(d.map.toUpperCase()+'  •  STYLISED ARENA',CX,622);
+}
+// Original stylised encounter figures. Models are vector silhouettes, not game files.
+function bossDraw(d,p=B,dim=false){
+  circle(p,7,d.color+'12',d.color+'85',2);
+  const [x,y]=P(p), k=bosses.indexOf(d), bob=Math.sin(clockNow*.0018)*1.4;
+  ctx.save();ctx.translate(x,y+bob);ctx.scale(.85,.85);ctx.globalAlpha=dim?.55:1;
+  function shape(pts,fill,stroke='#121020',width=1.8){path(pts,fill,stroke,width)}
+  function gem(x,y,r,fill,stroke='#e5dcff'){shape([[x,y-r],[x-r*.78,y],[x,y+r],[x+r*.78,y]],fill,stroke,1.2);shape([[x,y-r],[x,y+r],[x+r*.78,y]],stroke+'66',stroke,0.6)}
+  function oval(x,y,rx,ry,col,outline='#161326',width=1.7){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();if(outline){ctx.strokeStyle=outline;ctx.lineWidth=width;ctx.stroke()}}
+  function stroke(pts,col,width=2){ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(q=>ctx.lineTo(...q));ctx.strokeStyle=col;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+  function glow(x,y,r,col){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.25,col);g.addColorStop(1,col+'00');oval(x,y,r,r,g,null)}
+  function plate(pts,mid,hi,lo){shape(pts,mid,lo,1.6);let q=pts[0],r=pts[1],z=pts[pts.length-1];shape([q,r,z],hi+'80',hi+'8a',.8)}
+  function eyes(a,b,col){glow(a[0],a[1],5,col);glow(b[0],b[1],5,col);oval(a[0],a[1],2.6,1.3,'#fffffb',null);oval(b[0],b[1],2.6,1.3,'#fffffb',null)}
+  oval(0,3,46,11,'#0007',null);
+  if(k===0){ // Azhemoth: angular blue living azerite, gold veins and dragonlike mask.
+    let rock='#244f81',light='#658fbb',shade='#142840',gold='#efbc58';
+    plate([[-22,-50],[-33,-26],[-28,-6],[-6,-2],[-3,-37]],rock,light,shade);
+    plate([[22,-50],[33,-26],[28,-6],[6,-2],[3,-37]],rock,light,shade);
+    for(let m of [-1,1]){
+      shape([[m*16,-61],[m*41,-53],[m*48,-34],[m*27,-22],[m*15,-33]],'#295f92',gold,2);
+      shape([[m*39,-53],[m*54,-41],[m*57,-22],[m*46,-10],[m*33,-17],[m*26,-32]],rock,'#293d5c');
+      shape([[m*43,-17],[m*59,-5],[m*47,2],[m*31,-5]],'#426f9b','#192d48');
+      gem(m*34,-48,8,'#97d9ff',gold); stroke([[m*48,-34],[m*38,-27],[m*46,-19]],gold,2.3);
+    }
+    plate([[-22,-72],[0,-88],[22,-72],[24,-41],[0,-21],[-24,-41]],rock,light,gold);
+    gem(0,-46,17,'#55c4ff',gold);stroke([[-20,-66],[-5,-55],[-14,-35],[0,-26],[14,-35],[5,-55],[20,-66]],gold,2.2);
+    shape([[-24,-78],[-14,-99],[-4,-91],[4,-94],[17,-103],[22,-76],[13,-61],[-14,-61]],'#315c8d',gold,2);
+    shape([[-16,-87],[-5,-81],[0,-83],[5,-81],[16,-87],[9,-70],[0,-65],[-9,-70]],'#152a46','#b89454');
+    eyes([-9,-82],[9,-82],'#7bdaff');
+  }else if(k===1){ // Keth'rezar: hulking void war-beast, massive shoulders and claws.
+    const dark='#131838',mid='#263a87',edge='#567fff';
+    for(let m of [-1,1]){
+      shape([[m*9,-51],[m*27,-49],[m*33,-22],[m*23,-4],[m*5,-4]],dark,edge);
+      shape([[m*21,-77],[m*45,-85],[m*56,-70],[m*63,-49],[m*43,-38],[m*23,-49]],'#243371','#657fda',2);
+      shape([[m*43,-44],[m*61,-38],[m*59,-16],[m*40,-9],[m*31,-25]],'#1d285e',edge);
+      shape([[m*48,-17],[m*65,-17],[m*63,1],[m*56,-8],[m*49,4],[m*44,-7],[m*37,-1],[m*37,-13]],'#263867',edge);
+      shape([[m*36,-76],[m*51,-95],[m*53,-72]],'#3b50a2','#7296fa');
+      stroke([[m*47,-65],[m*38,-58],[m*51,-52]],'#98c1ff',2);
+    }
+    shape([[-27,-67],[0,-85],[27,-67],[23,-42],[12,-29],[-12,-29],[-23,-42]],mid,edge);
+    oval(0,-53,15,19,'#151b46','#5d8be2');glow(0,-53,17,'#6c62ff');
+    shape([[-17,-83],[-24,-102],[-10,-96],[0,-104],[10,-96],[24,-102],[17,-83],[10,-72],[-10,-72]],'#1b245d',edge);
+    shape([[-12,-87],[-5,-91],[0,-87],[5,-91],[12,-87],[8,-76],[-8,-76]],'#080a23','#506dcb');eyes([-7,-86],[7,-86],'#a7bcff');
+  }else if(k===2){ // Eccutus: stern stone Titan artificer, beard and mechanical lens.
+    let iron='#556e78',high='#98b6b9',dark='#263840',gold='#d9b875',cy='#8cdbff';
+    for(let m of [-1,1]){
+      plate([[m*5,-40],[m*22,-39],[m*27,-5],[m*9,-1]],iron,high,dark);
+      plate([[m*21,-72],[m*43,-68],[m*48,-48],[m*28,-40],[m*16,-52]],iron,high,gold);
+      plate([[m*38,-49],[m*48,-45],[m*50,-20],[m*33,-19]],iron,high,dark);
+      oval(m*40,-18,8,7,'#78928d',dark);gem(m*31,-59,6,cy,gold);
+    }
+    shape([[-23,-68],[23,-68],[20,-32],[0,-20],[-20,-32]],'#47616d',gold,2);
+    shape([[-17,-60],[17,-60],[12,-33],[-12,-33]],'#1f303d',high);
+    gem(0,-44,10,'#86d4ff',gold);shape([[-21,-75],[-16,-98],[0,-106],[17,-98],[21,-75]],'#6e9393','#273d42',2);oval(0,-88,16,15,'#91a5a2','#425d5f');
+    shape([[-15,-85],[-9,-76],[0,-67],[9,-76],[15,-85],[12,-68],[0,-57],[-12,-68]],'#b4c6c0','#648284');stroke([[-9,-76],[0,-67],[9,-76]],'#ecf4e9',1.5);
+    stroke([[-15,-91],[-7,-92],[0,-90],[8,-92],[15,-90]],dark,3);oval(10,-90,8,7,gold,dark);oval(10,-90,5,4,cy,high);oval(-7,-91,2,1.7,'#e9feff',null);
+    stroke([[43,-26],[57,-76]],'#c4a472',7);shape([[43,-93],[67,-96],[74,-78],[55,-69],[40,-77]],'#5d8c9d',gold,2);gem(58,-83,7,cy,gold);
+  }else if(k===3){ // Vixilath: violet armored void quadruped, jagged crown and jaws.
+    let mid='#49338a',low='#251b58',high='#827be7',edge='#8975e2';
+    shape([[-20,-61],[-47,-57],[-57,-30],[-39,-10],[-17,-15],[17,-15],[39,-10],[57,-30],[47,-57],[20,-61]],low,edge,2);
+    for(let m of [-1,1]){
+      shape([[m*30,-52],[m*57,-39],[m*63,-19],[m*45,-2],[m*27,-9]],mid,edge);
+      shape([[m*46,-12],[m*60,-3],[m*64,3],[m*51,1],[m*46,8],[m*40,-2],[m*34,4]],'#392963','#b5a4f2');
+      for(let i=0;i<4;i++){let yy=-53+i*8,xx=m*(29+i*5);shape([[xx-m*9,yy+9],[xx+m*8,yy-19],[xx+m*13,yy+2]],high,low,1.5)}
+    }
+    shape([[-24,-61],[-20,-82],[-9,-94],[0,-88],[9,-94],[20,-82],[24,-61],[16,-39],[0,-29],[-16,-39]],mid,edge,2);
+    shape([[-23,-73],[-32,-100],[-16,-89],[-8,-108],[0,-91],[8,-108],[16,-89],[32,-100],[23,-73]],high,low,2);
+    shape([[-17,-60],[-9,-51],[0,-53],[9,-51],[17,-60],[13,-36],[0,-28],[-13,-36]],'#120d30',edge);for(let n=-2;n<=2;n++){shape([[n*5-2,-43],[n*5+1,-35],[n*5+4,-43]],'#d7c7ff','#39245e',.6)}
+    eyes([-11,-65],[11,-65],'#bc9cff');glow(0,-39,10,'#7542f5');
+  }else if(k===4){ // Gemellus: multiplying celestial void being, purple face and elaborate golden astral crest.
+    const gold='#cdb080',steel='#354575',violet='#6545a1';
+    for(let m of [-1,1]){
+      shape([[m*7,-35],[m*20,-5],[m*35,-14],[m*33,-40],[m*22,-53]],'#342467',steel);
+      shape([[m*21,-66],[m*40,-82],[m*49,-48],[m*30,-34],[m*19,-46]],'#312e64',gold,2);
+      shape([[m*38,-70],[m*55,-99],[m*58,-71],[m*45,-56]],steel,gold);gem(m*38,-54,8,'#6c9fff',gold);
+      stroke([[m*19,-76],[m*33,-92],[m*43,-97],[m*49,-88]],gold,3);
+    }
+    shape([[-22,-60],[-15,-83],[0,-93],[15,-83],[22,-60],[18,-38],[0,-22],[-18,-38]],violet,gold,1.7);
+    gem(0,-44,13,'#b68afc',gold);shape([[-17,-83],[-10,-100],[0,-104],[10,-100],[17,-83],[12,-66],[0,-59],[-12,-66]],'#704d9d',gold);
+    shape([[-31,-91],[-38,-103],[-13,-107],[0,-122],[13,-107],[38,-103],[31,-91],[12,-96],[0,-84],[-12,-96]],'#233d70',gold,2);
+    gem(0,-108,11,'#69a4fb',gold);eyes([-8,-80],[8,-80],'#dbbcff');
+    for(let i=0;i<4;i++)glow(Math.cos(i*Math.PI/2+clockNow*.001)*39,-57+Math.sin(i*Math.PI/2+clockNow*.001)*23,4,'#b8d1ff');
+  }else if(k===5){ // Oracle: gold-edged dark void armor, broad cowl and luminous blue face.
+    const gold='#ae9168',dark='#191b36',steel='#494959';
+    shape([[-20,-52],[-33,-7],[0,5],[33,-7],[20,-52]],'#191127',gold,1.4);
+    for(let m of [-1,1]){
+      shape([[m*14,-71],[m*38,-83],[m*49,-69],[m*36,-43],[m*19,-44]],steel,gold,2);
+      shape([[m*31,-49],[m*43,-35],[m*37,-10],[m*18,-22]],dark,gold);gem(m*34,-62,7,'#3889ff',gold);
+      shape([[m*32,-77],[m*43,-99],[m*44,-77]],'#716b5e',gold);
+    }
+    shape([[-23,-66],[-17,-93],[0,-112],[17,-93],[23,-66],[13,-46],[-13,-46]],dark,gold,2.5);
+    shape([[-14,-86],[0,-101],[14,-86],[11,-65],[0,-56],[-11,-65]],'#0a1028','#514e77');glow(0,-75,16,'#377fff');eyes([-8,-80],[8,-80],'#67c6ff');
+    shape([[-16,-56],[0,-45],[16,-56],[9,-27],[0,-18],[-9,-27]],'#403a59',gold);gem(0,-39,9,'#2b7cff',gold);
+    stroke([[39,-17],[54,-98]],'#b9a287',5);oval(54,-100,11,11,'#282137',gold);glow(54,-100,9,'#7774ff');
+  }else{ // Echo of Archaedas: hooded blue spectral Titan, ancient stone hammer.
+    let cyan='#65d9ff',mid='#255b88',dark='#173455',light='#84c6e0';
+    for(let m of [-1,1]){
+      shape([[m*9,-47],[m*24,-39],[m*30,-4],[m*7,5]],'#18415f',cyan);
+      shape([[m*19,-75],[m*42,-70],[m*48,-50],[m*28,-36],[m*13,-55]],mid,cyan,2);
+      shape([[m*34,-51],[m*47,-44],[m*45,-17],[m*28,-14]],dark,light);gem(m*32,-58,6,'#6ad4ff',cyan);
+    }
+    shape([[-23,-65],[23,-65],[17,-33],[0,-25],[-17,-33]],'#285d89',cyan);
+    shape([[-20,-72],[-17,-95],[0,-109],[17,-95],[20,-72],[12,-62],[-12,-62]],'#16477b',cyan,2);
+    shape([[-12,-85],[0,-99],[12,-85],[10,-72],[0,-63],[-10,-72]],'#3c81be','#174e82');
+    eyes([-6,-83],[6,-83],'#b6f5ff');stroke([[-7,-75],[0,-72],[7,-75]],'#b4d7ef',1.8);
+    gem(0,-44,11,'#69d4ff',cyan);stroke([[41,-20],[56,-79]],'#5489be',6);shape([[38,-94],[69,-96],[77,-77],[44,-72]],'#28618e',cyan,2);gem(57,-84,8,'#87d7ff',cyan);
+    for(let i=0;i<4;i++)glow(-34+i*22,-3+Math.sin(clockNow*.002+i)*6,5,cyan);
+  }
+  ctx.restore();label(p,d.name.split(',')[0],d.color,-111,14);
+}
+
+function drawScene(s,d,u){
+let raid=baseRaid(),focus=null,boss=B,hidden=false,after=[],m=ease((u-.08)/.55),resolve=u>.72;
+const pos=(from,to)=>lerp(from,to,m), center=V(0,0), hazard=red+'27', good=green+'27', mark=(p,txt='FOCUS')=>{focus=p;after.push(()=>token(p,purple,txt,1.35))};
+function target(p,r,caption,col=red){circle(p,r,col+'25',col,2);label(p,caption,col,18)}
+function dots(arr,col=blue){arr.forEach(p=>token(p,col))}
+switch(s.type){
+case 'sling':{
+let xs=[V(-14,-9),V(13,-11),V(6,17)],ends=[V(-44,-19),V(37,-27),V(22,39)];xs.forEach((x,i)=>{let end=ends[i],p=pos(lerp(x,center,.3),lerp(x,end,.60));zoneLine(x,end,1.3,green);crystal(u>.60?lerp(x,end,clamp((u-.60)/.20,0,1)):x,d.color,45);if(u<.60)token(p,purple,'AIM');if(u>.8)circle(end,5,'#ffd87d29',d.color,2)});label(V(0,42), 'CLEAR LANES · WALL IMPACTS',green,0);break}
+case 'geodes':{
+const geodes=[V(-26,-15),V(24,-9),V(12,30)];geodes.forEach((x,i)=>{let p=clamp((u-i*.1)*2,0,1);if(p<.72){crystal(x,d.color,48);circle(x,4,'#f9d59d25',d.color);label(x,'EXPLODE',red,-48);line(lerp(V(0,15),x,p),x,blue,2,[4,3]);token(lerp(V(0,15),x,p),blue,'KICK')}else{let a=V(x.x-4,x.y),b=V(x.x+4,x.y);crystal(a,d.color,24);crystal(b,d.color,24);label(a,'KICK',green,-30);label(b,'KICK',green,-30)}});break}
+case 'spread':case 'hammer':{
+let a=[V(-12,7),V(4,15),V(18,9)],b=[V(-31,27),V(-1,40),V(33,22)],r=bi===0?8:bi===3?5:bi===4?6:6;
+a.forEach((x,i)=>{let p=pos(x,b[i]);target(p,r,s.type==='hammer'?'HAMMER':'MARKED');if(resolve){circle(b[i],r,'#78395970',red);crystal(b[i],bi===0?d.color:purple,30);token(lerp(p,V(p.x*.8,p.y*.7),clamp((u-.72)*3,0,1)),purple)}else token(p,purple,'MOVE')});break}
+case 'stomp':{let old=B;circle(old,9,'#f7c27533',d.color,3);circle(old,Math.min(45,8+u*38),null,d.color+'aa',4);boss=pos(old,V(0,-30));if(u>.35)circle(old,9,'#80552c90',d.color);label(old,'FRACTURED EARTH',d.color,20);break}
+case 'rebound':{[V(-41,-18),V(37,-25),V(22,39)].forEach(x=>{zoneLine(x,B,1.3,red);crystal(lerp(x,B,ease(u/.8)),d.color,40)});if(resolve)circle(B,35,'#f1a96313',d.color,4);break}
+case 'swap':{let a=V(-5,-17),b=V(10,-16),out=V(-23,-7);circle(a,bi===5?12:bi===6?6:8,hazard,red);token(pos(a,out),red,'DEBUFFED TANK',1.3);token(pos(b,a),green,'NEXT TANK',1.3);break}
+case 'adds':{hidden=true;let a=pos(V(-6,0),V(-27,-2)),b=pos(V(6,0),V(27,-2));crystal(a,d.color,63);crystal(b,d.color,63);line(a,b,dist(a,b)<40?red:green,4,[5,3]);label(a,'UNBOUND AZERITE',d.color,-65);label(b,'UNBOUND AZERITE',d.color,-65);label(V(0,4),dist(a,b)<40?'RESONANCE':'40+ YARDS APART',dist(a,b)<40?red:green,20);for(let i=0;i<5;i++){let q=radial(18+i*2,i*Math.PI*.4+u*3);target(q,4,'',d.color);orb(q,1.3,d.color)}if(resolve){label(a,'~1% HP',green,10);label(b,'~1% HP',green,10)}break}
+case 'descent':{circle(B,10+u*6,hazard,red,3);raid=raid.map(p=>dist(p,B)<19?lerp(p,V(p.x*1.9,p.y*1.8),m):p);if(resolve){circle(B,9,d.color+'30',d.color);for(let i=0;i<5;i++)orb(radial(9,i*1.26),1.2,d.color);label(B,'CRUMBLED AZERITE',green,24)}break}
+case 'orb':{let start=V(-40,12),end=B,stop=V(-15,0),q=lerp(start,stop,m);line(start,end,d.color+'aa',3,[7,5]);orb(q,2.4,d.color);let p=pos(V(-8,20),stop);mark(p,'INTERCEPT');if(resolve){let out=lerp(stop,V(-31,-21),ease((u-.72)/.28));focus=null;after=[];token(out,purple,'DROP POOL');circle(V(-31,-21),6,'#7b329e55',d.color)}break}
+case 'domain':{let cage=V(0,7);circle(cage,20,'#401d6055',d.color,3);let left=V(-10,7),right=V(10,7),hit=u<.55?left:right;rectangle(V(hit.x-8,-7),V(hit.x+8,21),red+'24',red);label(hit,'CRUSH '+(u<.55?'1':'2'),red,34);raid=cluster(left,9,6).concat(cluster(right,10,6));dots(raid.slice(0,9),u<.55?green:blue);dots(raid.slice(9),u<.55?blue:green);raid=[];break}
+case 'temper':{circle(B,15+25*u,red+'20',d.color,4);raid.forEach(p=>token(p,green,'',1));raid=[];label(V(0,24),'VOID-TEMPERED: RAID PROTECTED',green,25);break}
+case 'echo':{let a=V(-30,-19),b=V(26,17);crystal(a,d.color,49);crystal(V(12,5),d.color,42);zoneLine(a,b,4.0,red);raid=raid.map(p=>Math.abs(p.y-(p.x+5)*.64)<7?V(p.x,p.y+12):p);mark(pos(V(8,7),b),'BAIT');break}
+case 'matrix':{let a=V(-22,-25),q=V(6,-3),b=V(29,15);crystal(q,d.color,37);circle(q,5,d.color+'25',d.color);zoneLine(a,b,2,red);mark(pos(V(5,18),b),'DECOY');if(resolve){circle(q,5,good,green);label(q,'DISARMED',green,-25)}else label(q,'MATRIX',d.color,-41);break}
+case 'shrapnel':{let q=V(15,6);circle(q,5,good,green);for(let i=0;i<9;i++){let a=i*Math.PI*2/9,r=u<.5?u*38:(1-u)*38;let p=V(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r);orb(p,.8,d.color)}mark(pos(V(0,20),q),'OCCUPY CORE');break}
+case 'arrow':{let route=[V(-30,-18),V(-6,-4),V(21,18)];route.slice(0,-1).forEach((a,i)=>zoneLine(a,route[i+1],1.8,blue));route.forEach((a,i)=>{crystal(a,d.color,30);token(a,purple,'MARK '+(i+1))});orb(lerp(route[0],route[2],u),1,d.color);break}
+case 'staff':{let q=V(12,17);circle(q,8,hazard,d.color,3);crystal(q,d.color,37);if(resolve){circle(q,5,good,green);label(q,'MATRIX DISARMED',green)}else label(q,'SURGE',red);break}
+case 'forge':{boss=V(0,-33);for(let i=0;i<3;i++){let a=V(-33+33*i,26),b=boss;zoneLine(a,b,1.8,blue);let q=lerp(a,b,.52);token(q,green,'INTERCEPT');orb(lerp(a,q,(u*3)%1),1,d.color)}label(boss,'VULNERABLE',green,-100);break}
+case 'lens':{let x=-39+78*u;rectangle(V(x-3,-39),V(x+3,39),hazard,red);[V(-22,14),V(16,-12)].forEach(p=>{circle(p,5,good,green);label(p,'DISARMED',green)});break}
+case 'soak':{let q=V(18,8),r=bi===3?10:8;target(q,r,'STACK BEFORE IMPACT',green);raid=raid.map((p,i)=>i<16?pos(p,cluster(q,16,6)[i]):p);mark(q,'MARKED');if(resolve)circle(q,4,'#59355380',red);break}
+case 'carry':case 'component':{let cache=V(-34,23),target=V(34,-22),haz=[V(-10,1),V(15,-6),V(5,21)];if(s.type==='component'){cache=V(29,25);target=V(0,-30);haz=[V(-21,-8)]}haz.forEach(p=>{circle(p,5,hazard,red);crystal(p,purple,32)});crystal(cache,d.color,44);crystal(target,blue,54);label(cache,s.type==='carry'?'MUNITIONS CACHE':'COMPONENT',d.color,-49);label(target,s.type==='carry'?'PRIMED CANNON':'MAINFRAME',blue,-59);let way=V(34,27);if(s.type==='component')way=V(32,-13);line(cache,way,green,3,[5,5]);line(way,target,green,3,[5,5]);let p=u<.22?lerp(V(0,35),cache,u/.22):u<.62?lerp(cache,way,(u-.22)/.40):lerp(way,target,(u-.62)/.38);mark(p,'CARRIER');if(u>.22)orb(V(p.x+3,p.y),1.2,d.color);break}
+case 'dome':{let q=V(16,3);circle(q,17,'#67dbf132',blue,4);raid=raid.map((p,i)=>i<17?pos(p,cluster(q,17,11)[i]):p);crystal(V(-30,-9),d.color,55);label(q,'AEGISGUARD',green,24);break}
+case 'beam':{let e=V(0,47);zoneLine(B,e,12,red);raid=raid.map((p,i)=>Math.abs(p.x)<14&&p.y>B.y?pos(p,V(i%2===0?-22:22,p.y)):p);label(V(0,28),'OMEGA BEAM',red,0);break}
+case 'twostars':case 'swarmstars':case 'smallstars':case 'hunger':{let a=V(-21,8),b=V(20,8);if(s.type==='twostars')raid=raid.map((p,i)=>pos(p,i<10?cluster(a,10,5)[i]:cluster(b,9,5)[i-10]));else if(s.type==='swarmstars')raid=raid.map((p,i)=>i<11?pos(p,cluster(a,11,5)[i]):pos(p,radial(31,(i-11)*Math.PI/4)));else if(s.type==='smallstars')raid=raid.map((p,i)=>pos(p,radial(31,i*2*Math.PI/19)));else{raid=cluster(a,12,5).concat(Array.from({length:7},(_,i)=>radial(33,i*2*Math.PI/7)));mark(pos(V(0,17),a),'HUNGER: STAR');token(pos(V(8,14),V(30,24)),purple,'HUNGER: MOTE')}
+if(s.type==='twostars'||s.type==='swarmstars'||s.type==='hunger'){circle(a,7,good,green);label(a,'LARGE STAR',green,20)}if(s.type==='twostars'){circle(b,7,good,green);label(b,'LARGE STAR',green,20)}else if(resolve){raid.filter(p=>dist(p,a)>11).forEach(p=>orb(p,.8,d.color))}break}
+case 'split':{let q=V(20,13);if(!resolve){crystal(q,d.color,58);label(q,'SILENT OBLIVION',red,-65);mark(pos(V(0,20),q),'KICK')}else{[V(15,8),V(25,18)].forEach(p=>{crystal(p,d.color,30);label(p,'SPLIT',green,-36)})}break}
+case 'gravity':{let q=V(-17,18);circle(q,7,hazard,red);circle(B,10+u*34,null,d.color);raid=raid.map(p=>V(p.x*(1+.25*m),p.y*(1+.25*m)));label(center,'PUSHBACK',d.color,27);break}
+case 'rift':{let q=V(20,-2),r=u<.45?4+u*13:Math.max(0,10-(u-.45)*18);circle(q,r,'#a86cf23a',d.color,3);circle(q,r*.5,'#06030eaa',d.color);mark(pos(V(0,20),q),'SOAK RIFT');break}
+case 'interrupt':{let q=V(23,4);crystal(q,d.color,45);let p=V(-10,23);line(q,p,resolve?green:red,4);mark(p,'TARGET: INTERRUPT');label(q,resolve?'INTERRUPTED':'DEVOUR SOUL',resolve?green:red,-53);break}
+case 'kite':{let q=V(0,0);circle(q,9,'#ad5aeb44',d.color);let route=[V(-24,12),V(-29,-18),V(22,-26)];let p=u<.5?lerp(route[0],route[1],u*2):lerp(route[1],route[2],(u-.5)*2);let a=V(p.x-5,p.y+6);line(route[0],route[1],green,2,[5,5]);line(route[1],route[2],green,2,[5,5]);crystal(a,purple,30);mark(p,'FIXATED');label(q,'KEEP SHADE OUT',red,24);break}
+case 'eclipse':{let x=-45+65*u;rectangle(V(-47,-45),V(x,45),'#14071bc5',d.color);line(V(x,-45),V(x,45),purple,4);label(V(-22,-29),'DARK ECLIPSE',purple,12);raid=raid.map((p,i)=>i<6?pos(p,V(-34+((i%3)*6),-12+i*5)):p);break}
+case 'network':{let q=V(-25,-16),a=V(-23,20),b=V(24,-14),p=pos(V(22,22),V(-30,19));line(q,p,u<.55?red:green,4);line(a,b,blue,4);[q,a,b].forEach(x=>token(x,blue));mark(p,'UNTANGLE');label(V(0,40),u<.55?'CROSSED LINKS':'NO CROSSED LINKS',u<.55?red:green,0);break}
+case 'tether':{let q=V(26,-13),a=V(15,18),b=V(30,9);crystal(q,d.color,42);line(q,u<.5?a:b,u<.5?red:green,4);token(a,blue,'ORIGINAL TARGET');mark(b,'INTERRUPTER');break}
+case 'warder':{let x=-36+42*u;rectangle(V(-47,-45),V(x,45),'#150b31b0',d.color);let q=pos(V(-18,-10),V(-35,15));crystal(q,d.color,50);label(q,'WARDER',d.color,-55);label(q,u<.5?'RESONANCE RISING':'RESONANCE DRAINING',u<.5?red:green,22);break}
+case 'mass':{let q=V(21,5);circle(q,7,good,green);orb(V(q.x,q.y-12*(1-u)),3,purple);mark(pos(V(12,22),q),'ASSIGNED SOAK');if(resolve)circle(q,8,hazard,red);break}
+case 'networkstars':{let a=[V(-12,16),V(-1,18),V(16,16)],b=[V(-32,22),V(-5,38),V(32,24)];let pts=a.map((p,i)=>pos(p,b[i]));pts.forEach(p=>{circle(p,6,hazard,red);token(p,purple,'MARKED')});if(resolve){pts.slice(0,-1).forEach((p,i)=>zoneLine(p,pts[i+1],1.2,purple));pts.forEach(p=>orb(p,2,d.color))}break}
+}
+if(!hidden)bossDraw(d,boss);raid.forEach((p,i)=>token(p,i<2?blue:i<6?'#75d6b0':'#c2b5d6','',.77));after.forEach(f=>f());
+if(resolve){ctx.font='700 13px Inter';ctx.fillStyle=green;ctx.textAlign='center';ctx.fillText('✓  CORRECT RESPONSE ILLUSTRATED',CX,580)}
+}
+function draw(){let d=bosses[bi],s=d.scenes[si];arena(d);if(!playing&&!ended){bossDraw(d);baseRaid().forEach((p,i)=>token(p,i<2?blue:i<6?green:'#c2b5d6','',.8));return}drawScene(s,d,clamp(t/s.seconds,0,1))}
+function timestamp(x){let n=Math.floor(x);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function update(){let d=bosses[bi],s=d.scenes[si];$('name').textContent=d.name;$('subtitle').textContent=d.map+' • '+d.summary;$('index').textContent='ENCOUNTER '+String(bi+1).padStart(2,'0');$('objective').textContent=s.name;$('instruction').textContent=s.role+': '+s.why;$('timing').textContent=s.timing;$('warning').textContent=s.name;$('chapter').textContent='MECHANIC '+(si+1)+' / '+d.scenes.length;$('total').textContent=d.scenes.length;$('shown').textContent=shown;$('time').textContent=timestamp(elapsed);$('progress').style.width=clamp(t/s.seconds*100,0,100)+'%';$('state').textContent=ended?'COMPLETE':!playing?'READY':paused?'PAUSED':'PLAYING';$('pause').textContent=paused?'Resume':'Pause';$('pull').textContent=playing?'Restart':'Play';document.querySelectorAll('.guideitem').forEach((e,i)=>e.classList.toggle('active',i===si));}
+function populate(){let d=bosses[bi];document.querySelectorAll('.boss').forEach((e,i)=>e.classList.toggle('active',bi===i));$('drill').innerHTML='<option value="all">All mechanics</option>'+d.scenes.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join('');$('drill').value='all';$('guide').innerHTML=d.scenes.map((s,i)=>'<div class="guideitem" tabindex="0" data-scene="'+i+'"><strong>'+s.name+'</strong>'+s.role+'</div>').join('');document.querySelectorAll('.guideitem').forEach(e=>{let f=()=>{ $('drill').value=e.dataset.scene;all=false;si=+e.dataset.scene;begin(false) };e.onclick=f;e.onkeydown=ev=>{if(ev.key==='Enter')f()}})}
+function selectBoss(i){bi=i;si=0;t=elapsed=shown=0;playing=false;paused=false;ended=false;all=true;populate();$('message').innerHTML='Watch the mechanics unfold.<br><small>Press Play to cycle through this encounter.</small>';$('message').style.display='block';update()}
+function begin(reset=true){all=$('drill').value==='all';if(reset){si=all?0:+$('drill').value;elapsed=shown=0}playing=true;paused=false;ended=false;t=0;$('message').style.display='none';update()}
+function step(delta){let n=bosses[bi].scenes.length;si=(si+delta+n)%n;if(!all)$('drill').value=String(si);begin(false)}
+function advance(){shown++;if(all&&si<bosses[bi].scenes.length-1){si++;t=0}else{playing=false;ended=true;$('message').innerHTML='Demonstration complete.<br><small>Replay, choose a mechanic or select another boss.</small>';$('message').style.display='block'}update()}
+function tick(dt){if(!playing||paused)return;const speed=Number($('speed').value)||1;elapsed+=dt*speed;t+=dt*speed;if(t>=bosses[bi].scenes[si].seconds)advance();update()}
+function frame(ts){clockNow=ts;let dt=Math.min(.1,(ts-last)/1000||0);last=ts;tick(dt);draw();requestAnimationFrame(frame)}
+$('bosses').innerHTML=bosses.map((d,i)=>'<button class="boss" data-boss="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><strong>'+d.name+'</strong></button>').join('');document.querySelectorAll('.boss').forEach(e=>e.onclick=()=>selectBoss(+e.dataset.boss));
+$('pull').onclick=()=>begin(true);$('pause').onclick=()=>{if(playing){paused=!paused;update()}};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('drill').onchange=()=>{all=$('drill').value==='all';si=all?0:+$('drill').value;playing=false;ended=false;paused=false;t=0;$('message').style.display='block';$('message').innerHTML='Ready to watch.<br><small>Press Play.</small>';update()};$('help').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();
+selectBoss(0);requestAnimationFrame(frame);
+</script></body></html>
